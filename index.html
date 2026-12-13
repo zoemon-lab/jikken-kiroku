@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'none'; form-action 'none'">
+<title>ジッケンキロク｜理科の実験を「目的・予想・方法・結果（表とグラフ）・考察」の型で記録。平均・比例の直線は自動、考察は書き出しの型つき</title>
+<meta name="description" content="実験ごとに目的・予想・方法・結果・考察を記録。結果の表は変える量（横軸）とはかる量（縦軸）を決めて、何回分も入力すると平均を自動計算。グラフは点＋折れ線／原点を通る直線／近似直線（式と比例定数）／棒グラフから選べ、目もりは自動で読みやすい値に。考察は「結果から〜」「予想と比べて〜」「その理由は〜」などの型と、グラフから読み取れたこと（比例・増加・ほぼ一定）の文案を出します。ばねののび・オームの法則・水の温まり方・密度・ふりこ・溶解度などのひな形入り。A4のレポートとして印刷、ファイル保存。">
+<meta name="theme-color" content="#0d9488">
+<meta property="og:title" content="ジッケンキロク｜理科の実験を「目的・予想・方法・結果（表とグラフ）・考察」の型で記録。平均・比例の直線は自動、考察は書き出しの型つき">
+<meta property="og:type" content="website">
+<meta property="og:description" content="実験ごとに目的・予想・方法・結果・考察を記録。結果の表は変える量（横軸）とはかる量（縦軸）を決めて、何回分も入力すると平均を自動計算。グラフは点＋折れ線／原点を通る直線／近似直線（式と比例定数）／棒グラフから選べ、目もりは自動で読みやすい値に。考察は「結果から〜」「予想と比べて〜」「その理由は〜」などの型と、グラフから読み取れたこと（比例・増加・ほぼ一定）の文案を出します。ばねののび・オームの法則・水の温まり方・密度・ふりこ・溶解度などのひな形入り。A4のレポートとして印刷、ファイル保存。">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ジッケンキロク">
+<style id="pagecss">@page{size:A4 portrait;margin:10mm}</style>
+<style>
+:root{--a:#0d9488}
+:root{
+  --bg:#f4f6f8; --card:#fff; --text:#1f2a30; --muted:#67757d; --line:#e0e6ea; --line2:#bccad2;
+  --a3:color-mix(in srgb,var(--a) 13%,#fff); --a2:color-mix(in srgb,var(--a) 78%,#000);
+  --r:#e0453a; --b:#2f6fd6; --o:#f08a24; --g:#22a06b;
+  --shadow:0 6px 24px rgba(20,40,60,.08); --rad:18px;
+  --font:ui-rounded,"Hiragino Maru Gothic ProN","Hiragino Sans","Zen Maru Gothic","Yu Gothic UI","Meiryo",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1417;--card:#181f23;--text:#e5ecef;--muted:#98a6ad;--line:#2a3439;--line2:#45535a;
+    --a3:color-mix(in srgb,var(--a) 22%,#181f23);--a2:color-mix(in srgb,var(--a) 60%,#fff);--shadow:0 6px 24px rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.hide{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding:10px 14px calc(60px + env(safe-area-inset-bottom))}
+header.top{display:flex;align-items:center;gap:10px;padding:6px 2px 10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:21px;cursor:pointer}
+.logo .ic{width:40px;height:40px;border-radius:12px;background:var(--a);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:900;flex:none;font-family:"Hiragino Sans",sans-serif}
+.logo small{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+.hdr-r{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav.tabs{display:flex;gap:6px;margin:0 0 14px;overflow-x:auto;padding-bottom:2px}
+nav.tabs button{flex:none;padding:9px 15px;border-radius:999px;font-weight:800;background:var(--card);border:2px solid var(--line);color:var(--muted)}
+nav.tabs button.on{background:var(--a);border-color:var(--a);color:#fff}
+.card{background:var(--card);border-radius:var(--rad);box-shadow:var(--shadow);padding:16px 18px;margin:0 0 14px;border:1px solid var(--line)}
+.card h2{font-size:17px;margin:0 0 10px;display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap}
+.card h2 .sub{font-size:12.5px;color:var(--muted);font-weight:700}
+.card h2 .r{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.card h3{font-size:15px;margin:14px 0 6px}
+.muted{color:var(--muted)}.small{font-size:13px}.b{font-weight:800}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lbl{font-weight:800;font-size:13.5px;margin:14px 0 6px}
+.lbl:first-child{margin-top:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:999px;font-weight:800;background:var(--a3);color:var(--a2);white-space:nowrap;transition:transform .12s}
+.btn:active{transform:scale(.96)}
+.btn.main{background:var(--a);color:#fff;box-shadow:0 8px 20px color-mix(in srgb,var(--a) 30%,transparent)}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--text)}
+.btn.sm{padding:6px 12px;font-size:13.5px}
+.btn.warn{background:var(--r);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:999px;background:var(--bg);font-size:14px;font-weight:800;border:2px solid var(--line);white-space:nowrap}
+.chip.on{background:var(--a);border-color:var(--a);color:#fff}
+.chip.sm{padding:3px 9px;font-size:12.5px}
+.seg{display:inline-flex;background:var(--bg);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap;border:1px solid var(--line)}
+.seg button{padding:6px 11px;border-radius:9px;font-weight:800;font-size:13.5px;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--a2);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.inp{border:2px solid var(--line);border-radius:11px;padding:7px 10px;background:var(--card);min-width:0}
+.inp:focus{outline:none;border-color:var(--a)}
+.w100{width:100%}.w4{width:4.5em}.w6{width:6.5em}.w9{width:9.5em}.w12{width:13em}.w16{width:17em}
+input[type=date].inp{width:10.2em;padding:6px 6px}
+input[type=time].inp{width:7em;padding:6px 6px}
+textarea.inp{width:100%;min-height:110px;resize:vertical;line-height:1.6}
+.fld{display:block;margin:0 0 10px}
+.fld>span{display:block;font-weight:800;font-size:13px;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
+.ck{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.ck input{width:18px;height:18px;accent-color:var(--a)}
+.xbtn{width:30px;height:30px;border-radius:50%;color:var(--muted);font-weight:900;flex:none}
+.xbtn:hover{background:#ffe3e7;color:var(--r)}
+.note{background:var(--a3);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;margin:0 0 12px}
+.warnbox{background:#fff3e0;color:#8a4b00;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;margin:0 0 12px}
+@media (prefers-color-scheme:dark){.warnbox{background:#3a2a12;color:#ffcf8a}}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;border-radius:6px;padding:1px 6px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.badge.on{background:var(--a3);color:var(--a2);border-color:transparent}
+.tblw{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+table.t{border-collapse:collapse;width:100%;background:var(--card)}
+.t th,.t td{border:1px solid var(--line);padding:5px 8px;font-size:14px;vertical-align:middle}
+.t th{background:var(--bg);font-size:13px;text-align:left}
+.t td.n,.t th.n{text-align:center}
+.t input.inp{padding:4px 6px;border-radius:8px}
+.empty{padding:28px 10px;text-align:center;color:var(--muted);font-weight:700}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0 0 14px}
+.stat>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.stat b{display:block;font-size:24px;line-height:1.2}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:800}
+footer{margin-top:20px;text-align:center}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(640px,94vw);width:100%;background:var(--card);color:var(--text);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(10,20,30,.45)}
+.dlg-h{padding:14px 18px;font-weight:900;font-size:17px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.dlg-b{padding:14px 18px;max-height:70vh;overflow:auto}
+.dlg-f{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,120px);background:#1f2a30;color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;transition:transform .25s;z-index:99;display:flex;gap:10px;align-items:center;max-width:92vw}
+#toast.on{transform:translate(-50%,0)}
+#toast button{color:#9ee7ff;font-weight:900}
+#print{display:none}
+@media print{
+  body{background:#fff}
+  .wrap,dialog,#toast{display:none!important}
+  #print{display:block;color:#000;font-family:"Hiragino Sans","Yu Gothic","Meiryo",sans-serif}
+}
+@media (max-width:560px){.card{padding:14px 12px}.logo{font-size:19px}}
+
+/* ===== このアプリ ===== */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.two>*{min-width:0}
+@media(max-width:960px){.two{grid-template-columns:1fr}}
+.tbl{border-collapse:collapse;width:100%}.tbl th,.tbl td{border:1px solid var(--line);padding:3px;text-align:center}
+.tbl input{width:100%;min-width:52px;border:0;text-align:center;font-size:15px;padding:4px;background:transparent}
+.tbl input:focus{outline:2px solid var(--a);border-radius:4px}
+.tbl td.avg{background:#f0fdfa;font-weight:800}
+.graph svg{width:100%;height:auto;background:#fff;border-radius:10px;border:1px solid var(--line)}
+.sec h3{margin:6px 0 4px;font-size:15px;color:var(--a)}
+textarea.inp{min-height:64px}
+.tpl{display:flex;flex-wrap:wrap;gap:6px}.tpl button{font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo" id="logo"><div class="ic">験</div><div>ジッケンキロク<small>理科の実験レポート</small></div></div>
+    <div class="hdr-r" id="hdrR"></div>
+  </header>
+  <nav class="tabs" id="tabs"></nav>
+  <main id="main"></main>
+  <footer class="small muted">データはこの端末（ブラウザ）の中だけに保存され、どこにも送信されません。ときどき「バックアップ」から書き出しを。</footer>
+</div>
+<div id="print"></div>
+<dialog id="dlg"></dialog>
+<div id="toast"><span id="toastMsg"></span><button id="toastBtn" class="hide"></button></div>
+<script>
+'use strict';
+/* ===== 共通の道具（_app-shell/base.js から入れたもの） ===== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const sum=a=>a.reduce((x,y)=>x+(+y||0),0);
+const pad2=n=>String(n).padStart(2,'0');
+const WD='日月火水木金土';
+const ymd=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+const parseD=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const jpD=s=>{if(!s)return '';const d=parseD(s);return `${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})`};
+let toastT;
+function toast(msg,btn,fn){const t=$('#toast');$('#toastMsg').textContent=msg;const b=$('#toastBtn');
+  if(btn){b.textContent=btn;b.classList.remove('hide');b.onclick=()=>{t.classList.remove('on');fn&&fn()}}else b.classList.add('hide');
+  t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),btn?6000:2200)}
+function download(name,text,type='application/json'){const blob=text instanceof Blob?text:new Blob([text],{type:type+';charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function csvCell(v){v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function downloadCSV(name,rows){download(name,'﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv')}
+function pickFile(accept){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept=accept||'';
+  i.onchange=()=>{const f=i.files[0];if(!f)return res(null);const r=new FileReader();r.onload=()=>res({name:f.name,text:r.result});r.readAsText(f)};i.click()})}
+/* ダイアログ：html を出して、ボタンの data-v を返す */
+function dialogOpen(title,body,buttons=[['閉じる','ghost','close']],onOpen){
+  return new Promise(res=>{const d=$('#dlg');
+    d.innerHTML=`<div class="dlg-h">${title}</div><div class="dlg-b">${body}</div><div class="dlg-f">${buttons.map(([t,c,v])=>`<button class="btn ${c}" data-v="${v}">${t}</button>`).join('')}</div>`;
+    d.onclick=e=>{const b=e.target.closest('[data-v]');if(b&&b.parentElement.classList.contains('dlg-f')){const bi=[...b.parentElement.children].indexOf(b);const v=buttons[bi]&&buttons[bi][2]!==undefined?buttons[bi][2]:b.dataset.v;const data={};$$('[name]',d).forEach(el=>data[el.name]=el.type==='checkbox'?el.checked:el.value);d.close();res({v,data})}};
+    d.oncancel=()=>res({v:'close',data:{}});
+    d.showModal();onOpen&&onOpen(d)})}
+async function confirmBox(msg,ok='OK',cls='main'){const r=await dialogOpen('確認',`<div style="white-space:pre-wrap;font-weight:700">${esc(msg)}</div>`,[['やめる','ghost','no'],[ok,cls,'yes']]);return r.v==='yes'}
+/* 印刷：#print に html を入れて印刷 */
+function printHTML(html,page='A4 portrait',margin='10mm'){
+  $('#print').innerHTML=html;let st=$('#pagecss');if(!st){st=document.createElement('style');st.id='pagecss';document.head.appendChild(st)}
+  st.textContent=`@page{size:${page};margin:${margin}}`;setTimeout(()=>window.print(),80)}
+/* 名簿の貼り付けを1行1人に（番号・タブ・カンマ区切りでもOK） */
+function parseRoster(text){return String(text||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map((l,i)=>{
+  const cells=l.split(/\t|,|，/).map(s=>s.trim()).filter(Boolean);let no='',name=cells[0]||'';
+  if(cells.length>=2&&/^\d+$/.test(cells[0])){no=cells[0];name=cells[1]}else{const m=l.match(/^(\d+)[\s.．、:：]+(.+)$/);if(m){no=m[1];name=m[2].trim()}}
+  return {no:no||String(i+1),name}}).filter(r=>r.name)}
+function registerSW(){if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})}
+
+/* ===== このアプリ ===== */
+const KEY='jikken-kiroku.v1';
+const TPL={
+ spring:{t:'ばねののびとおもりの重さ',g:'中1',purpose:'ばねに加える力の大きさと、ばねののびの関係を調べる。',hypo:'加える力が大きいほど、ばねは長くのびると思う。',method:'1. スタンドにばねをつるし、ものさしを立てる。\n2. 10gのおもり（約0.1N）を1個ずつ増やし、ばねののびをはかる。\n3. 3回ずつはかり、平均を求める。',x:'力の大きさ',xu:'N',y:'ばねののび',yu:'cm',xs:[0,0.1,0.2,0.3,0.4,0.5],trials:3,fit:'origin'},
+ ohm:{t:'電熱線に加える電圧と流れる電流',g:'中2',purpose:'電熱線に加える電圧と、流れる電流の関係を調べる。',hypo:'電圧を大きくすると、電流も大きくなると思う。',method:'1. 電熱線・電流計・電圧計・電源装置で回路をつくる。\n2. 電圧を0Vから1Vずつ上げ、電流をはかる。',x:'電圧',xu:'V',y:'電流',yu:'mA',xs:[0,1,2,3,4,5],trials:1,fit:'origin'},
+ heat:{t:'水を温めたときの時間と温度',g:'中2',purpose:'電熱線で水を温めたときの、時間と水の温度の上がり方を調べる。',hypo:'時間がたつほど温度は上がり、上がり方は一定だと思う。',method:'1. 水100gをポリエチレンのビーカーに入れる。\n2. 電熱線に6Vの電圧を加え、1分ごとに水温をはかる。\n3. ときどきかきまぜる。',x:'時間',xu:'分',y:'水の温度',yu:'℃',xs:[0,1,2,3,4,5],trials:1,fit:'linear'},
+ density:{t:'物質の体積と質量（密度）',g:'中1',purpose:'同じ物質の体積と質量の関係を調べ、密度を求める。',hypo:'体積が2倍になると、質量も2倍になると思う。',method:'1. 大きさのちがうアルミニウムのかたまりの質量を電子てんびんではかる。\n2. メスシリンダーに水を入れ、沈めて体積をはかる。',x:'体積',xu:'cm³',y:'質量',yu:'g',xs:[2,4,6,8,10],trials:1,fit:'origin'},
+ pend:{t:'ふりこの長さと1往復の時間',g:'小5',purpose:'ふりこが1往復する時間は何によって変わるかを調べる。',hypo:'ふりこの長さが長いほど、1往復する時間は長くなると思う。',method:'1. おもりの重さとふれはばは変えずに、ふりこの長さだけを変える。\n2. 10往復の時間を3回はかり、平均して10でわる。',x:'ふりこの長さ',xu:'cm',y:'1往復の時間',yu:'秒',xs:[25,50,75,100],trials:3,fit:'none'},
+ sol:{t:'水の温度とミョウバンのとける量',g:'小5・中1',purpose:'水の温度によって、ミョウバンのとける量がどう変わるかを調べる。',hypo:'水の温度が高いほど、たくさんとけると思う。',method:'1. 水50mLを決まった温度にする。\n2. ミョウバンを2gずつ入れ、とけなくなるまでの量を記録する。',x:'水の温度',xu:'℃',y:'とけた量',yu:'g',xs:[20,40,60,80],trials:1,fit:'none',chart:'bar'},
+ free:{t:'新しい実験',g:'',purpose:'',hypo:'',method:'',x:'変える量',xu:'',y:'はかる量',yu:'',xs:[1,2,3,4,5],trials:1,fit:'none'}};
+function mk(k){const t=TPL[k];return {id:uid(),date:ymd(new Date()),t:t.t,g:t.g,cls:'',who:'',purpose:t.purpose,hypo:t.hypo,method:t.method,cond:'',x:t.x,xu:t.xu,y:t.y,yu:t.yu,rows:t.xs.map(x=>({x:String(x),v:Array(t.trials).fill('')})),trials:t.trials,fit:t.fit,chart:t.chart||'line',notice:'',kousatsu:'',k1:'',k2:'',k3:''}}
+function defaults(){return {v:1,list:[],cur:null,tab:'edit'}}
+let S=defaults();try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.v===1)S={...defaults(),...j}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const R=()=>S.list.find(r=>r.id===S.cur);
+const num=s=>{const v=parseFloat(String(s).replace(/[０-９．－]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)));return isNaN(v)?null:v};
+const avgOf=row=>{const v=row.v.map(num).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
+const dec=r=>{const all=r.rows.flatMap(x=>x.v).map(s=>String(s).split('.')[1]?.length||0);return Math.min(3,Math.max(0,...all)+(r.trials>1?1:0))};
+const fmt=(v,d)=>v==null?'':(+v.toFixed(d)).toString();
+function pts(r){return r.rows.map(x=>({x:num(x.x),y:avgOf(x)})).filter(p=>p.x!=null&&p.y!=null)}
+function fitOf(r){const P=pts(r);if(P.length<2)return null;if(r.fit==='origin'){const sxy=P.reduce((s,p)=>s+p.x*p.y,0),sxx=P.reduce((s,p)=>s+p.x*p.x,0);if(!sxx)return null;return {a:sxy/sxx,b:0}}if(r.fit==='linear'){const n=P.length,mx=P.reduce((s,p)=>s+p.x,0)/n,my=P.reduce((s,p)=>s+p.y,0)/n;const sxx=P.reduce((s,p)=>s+(p.x-mx)**2,0);if(!sxx)return null;const a=P.reduce((s,p)=>s+(p.x-mx)*(p.y-my),0)/sxx;return {a,b:my-a*mx}}return null}
+function r2(r,f){const P=pts(r);const my=P.reduce((s,p)=>s+p.y,0)/P.length;const st=P.reduce((s,p)=>s+(p.y-my)**2,0),se=P.reduce((s,p)=>s+(p.y-(f.a*p.x+f.b))**2,0);return st?1-se/st:1}
+function niceStep(range,n){const raw=range/n;const p=10**Math.floor(Math.log10(raw||1));const m=raw/p;return (m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*p}
+function graphSVG(r,W=560,H=400){const P=pts(r);const L=64,B=52,T=20,Rm=20;const gw=W-L-Rm,gh=H-T-B;
+ const xs=P.map(p=>p.x),ys=P.map(p=>p.y);const xmax0=Math.max(...xs,0),ymax0=Math.max(...ys,0),xmin0=Math.min(0,...xs),ymin0=Math.min(0,...ys);
+ const isBar=r.chart==='bar';const xstep=niceStep((xmax0-xmin0)||1,6),ystep=niceStep((ymax0-ymin0)||1,6);const xmin=Math.floor(xmin0/xstep)*xstep,xmax=Math.ceil(xmax0/xstep)*xstep||xstep,ymin=Math.floor(ymin0/ystep)*ystep,ymax=Math.ceil((ymax0*1.04)/ystep)*ystep||ystep;
+ const X=x=>L+(x-xmin)/(xmax-xmin)*gw,Y=y=>T+gh-(y-ymin)/(ymax-ymin)*gh;let g=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" font-family="sans-serif">`;
+ const sx=xstep/5,sy=ystep/5;
+ if(!isBar){for(let x=xmin;x<=xmax+1e-9;x+=sx){const main=Math.abs(Math.round(x/xstep)*xstep-x)<1e-9;g+=`<line x1="${X(x)}" y1="${T}" x2="${X(x)}" y2="${T+gh}" stroke="${main?'#cbd5e1':'#eef2f7'}"/>`}}
+ for(let y=ymin;y<=ymax+1e-9;y+=sy){const main=Math.abs(Math.round(y/ystep)*ystep-y)<1e-9;g+=`<line x1="${L}" y1="${Y(y)}" x2="${L+gw}" y2="${Y(y)}" stroke="${main?'#cbd5e1':'#eef2f7'}"/>`}
+ g+=`<line x1="${L}" y1="${T+gh}" x2="${L+gw}" y2="${T+gh}" stroke="#334155" stroke-width="1.5"/><line x1="${L}" y1="${T}" x2="${L}" y2="${T+gh}" stroke="#334155" stroke-width="1.5"/>`;
+ const lab=v=>(+v.toFixed(6)).toString();
+ for(let y=ymin;y<=ymax+1e-9;y+=ystep)g+=`<text x="${L-6}" y="${Y(y)+4}" font-size="12" text-anchor="end">${lab(y)}</text>`;
+ if(isBar){const n=r.rows.length;const bw=gw/n;r.rows.forEach((row,i)=>{const v=avgOf(row);const cx=L+bw*(i+.5);g+=`<text x="${cx}" y="${T+gh+16}" font-size="12" text-anchor="middle">${esc(row.x)}</text>`;if(v!=null)g+=`<rect x="${cx-bw*.3}" y="${Y(Math.max(0,v))}" width="${bw*.6}" height="${Math.abs(Y(v)-Y(0))}" fill="#14b8a6"/><text x="${cx}" y="${Y(v)-4}" font-size="11" text-anchor="middle">${fmt(v,dec(r))}</text>`})}
+ else{for(let x=xmin;x<=xmax+1e-9;x+=xstep)g+=`<text x="${X(x)}" y="${T+gh+16}" font-size="12" text-anchor="middle">${lab(x)}</text>`;
+  const f=fitOf(r);if(f){const x1=r.fit==='origin'?0:xmin,x2=xmax;g+=`<line x1="${X(x1)}" y1="${Y(f.a*x1+f.b)}" x2="${X(x2)}" y2="${Y(f.a*x2+f.b)}" stroke="#0d9488" stroke-width="2"/>`}
+  else if(r.fit==='none'&&P.length>1){const s=[...P].sort((a,b)=>a.x-b.x);g+=`<polyline points="${s.map(p=>X(p.x)+','+Y(p.y)).join(' ')}" fill="none" stroke="#0d9488" stroke-width="2"/>`}
+  P.forEach(p=>g+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="4.5" fill="#fff" stroke="#0f766e" stroke-width="2"/>`)}
+ g+=`<text x="${L+gw/2}" y="${H-10}" font-size="14" text-anchor="middle" font-weight="bold">${esc(r.x)}${r.xu?'〔'+esc(r.xu)+'〕':''}</text><text x="16" y="${T+gh/2}" font-size="14" text-anchor="middle" font-weight="bold" transform="rotate(-90 16 ${T+gh/2})">${esc(r.y)}${r.yu?'〔'+esc(r.yu)+'〕':''}</text>`;return g+'</svg>'}
+// グラフから読みとれること
+function reading(r){const P=pts(r).sort((a,b)=>a.x-b.x);if(P.length<3)return [];const out=[];const f=fitOf(r);const ylab=r.y,xlab=r.x;
+ const inc=P.every((p,i)=>!i||p.y>=P[i-1].y),decr=P.every((p,i)=>!i||p.y<=P[i-1].y);const span=Math.max(...P.map(p=>p.y))-Math.min(...P.map(p=>p.y));const mean=Math.abs(P.reduce((s,p)=>s+p.y,0)/P.length)||1;
+ if(span/mean<.06)out.push(`${xlab}を変えても、${ylab}はほぼ変わらない（${ylab}は${xlab}に関係しない）。`);
+ else{if(f&&r.fit==='origin'&&r2(r,f)>.97)out.push(`グラフは原点を通る直線になるので、${ylab}は${xlab}に比例する。`);else if(f&&r.fit==='linear'&&r2(r,f)>.97)out.push(`グラフは直線になり、${xlab}が1${r.xu}ふえるごとに${ylab}は約${fmt(f.a,3)}${r.yu}${f.a>=0?'ふえる':'へる'}。`);
+  if(inc&&!(f&&r2(r,f)>.97))out.push(`${xlab}が大きくなるほど、${ylab}も大きくなる。`);if(decr&&!(f&&r2(r,f)>.97))out.push(`${xlab}が大きくなるほど、${ylab}は小さくなる。`);
+  if(!inc&&!decr)out.push(`${xlab}を大きくしていくと、${ylab}は増えたり減ったりする（途中で変化の向きが変わる）。`);
+  if(inc&&!f&&P.length>=4){const d1=P[1].y-P[0].y,d2=P[P.length-1].y-P[P.length-2].y;if(d2>d1*1.5)out.push(`${xlab}が大きいほど、${ylab}のふえ方が大きくなる。`);else if(d2<d1/1.5)out.push(`${xlab}が大きくなると、${ylab}のふえ方はしだいに小さくなる。`)}}
+ if(r.trials>1){const big=r.rows.map(row=>{const v=row.v.map(num).filter(x=>x!=null);return v.length>1?(Math.max(...v)-Math.min(...v))/(Math.abs(avgOf(row))||1):0});if(Math.max(...big)>.15)out.push('はかるたびに値のばらつきが大きいところがある（誤差の原因を考察に書こう）。')}
+ return out}
+// ===== 画面 =====
+function vList(){$('#main').innerHTML=`<div class="card"><h2 style="margin-top:0">実験をはじめる</h2><div class="tpl">${Object.entries(TPL).map(([k,t])=>`<button class="btn" data-new="${k}">${esc(t.t)}${t.g?` <span class="small muted">${t.g}</span>`:''}</button>`).join('')}</div></div>
+ <div class="card"><h3 style="margin-top:0">記録（${S.list.length}）</h3>${S.list.map(r=>`<div class="row" style="border-bottom:1px solid var(--line);padding:6px 0"><span class="small muted">${esc(r.date)}</span><b style="cursor:pointer" data-open="${r.id}">${esc(r.t)}</b><span class="sep"></span><button class="btn sm" data-open="${r.id}">ひらく</button><button class="btn sm ghost" data-dup="${r.id}">複製</button><button class="btn sm ghost" data-del="${r.id}">✕</button></div>`).join('')||'<p class="muted">まだありません。上のひな形からはじめましょう。</p>'}
+ <div class="row" style="margin-top:8px"><button class="btn ghost" data-act="exportAll">ファイルに保存</button><button class="btn ghost" data-act="importAll">ファイルから読みこむ</button></div></div>`}
+const ta=(k,ph,rows=3)=>`<textarea class="inp w100" data-f="${k}" rows="${rows}" placeholder="${esc(ph)}">${esc(R()[k]||'')}</textarea>`;
+function tableHTML(r){const d=dec(r);return `<table class="tbl"><tr><th>${esc(r.x)}${r.xu?'〔'+esc(r.xu)+'〕':''}</th>${Array.from({length:r.trials},(_,k)=>`<th>${r.trials>1?(k+1)+'回目':esc(r.y)+(r.yu?'〔'+esc(r.yu)+'〕':'')}</th>`).join('')}${r.trials>1?`<th>平均</th>`:''}<th></th></tr>
+ ${r.rows.map((row,i)=>`<tr><td><input data-rx="${i}" value="${esc(row.x)}" inputmode="decimal"></td>${row.v.map((v,k)=>`<td><input data-rv="${i}" data-k="${k}" value="${esc(v)}" inputmode="decimal"></td>`).join('')}${r.trials>1?`<td class="avg" id="avg${i}">${fmt(avgOf(row),d)}</td>`:''}<td><button class="btn sm ghost" data-rdel="${i}">✕</button></td></tr>`).join('')}</table>`}
+function vEdit(){const r=R();if(!r){S.tab='list';return vList()}const f=fitOf(r);const rd=reading(r);
+ $('#main').innerHTML=`<div class="card"><div class="row"><button class="btn sm ghost" data-act="back">← 一覧</button><input class="inp" data-f="t" value="${esc(r.t)}" style="flex:1;font-size:20px;font-weight:800"><input class="inp" type="date" data-f="date" value="${esc(r.date)}" style="width:auto"><span class="sep"></span><button class="btn main" data-act="print">レポートを印刷</button></div><div class="row" style="margin-top:6px"><input class="inp" data-f="cls" value="${esc(r.cls)}" placeholder="組・班" style="width:120px"><input class="inp" data-f="who" value="${esc(r.who)}" placeholder="名前・共同実験者" style="flex:1"></div></div>
+ <div class="two"><div class="card sec"><h3>目的（何を調べる？）</h3>${ta('purpose','〜と〜の関係を調べる。',2)}<h3>予想（そう考えた理由も）</h3>${ta('hypo','〜すると、〜になると思う。なぜなら〜',2)}<h3>方法</h3>${ta('method','1. \n2. ',4)}<h3>そろえる条件・変える条件</h3>${ta('cond','変える条件：〜　そろえる条件：〜',2)}</div>
+ <div class="card sec"><h3>結果（表）</h3><div class="row small"><span>横軸（変える量）</span><input class="inp" data-f="x" value="${esc(r.x)}" style="width:120px"><input class="inp" data-f="xu" value="${esc(r.xu)}" placeholder="単位" style="width:60px"><span>縦軸（はかる量）</span><input class="inp" data-f="y" value="${esc(r.y)}" style="width:120px"><input class="inp" data-f="yu" value="${esc(r.yu)}" placeholder="単位" style="width:60px"></div>
+  <div style="overflow:auto;margin-top:6px">${tableHTML(r)}</div><div class="row" style="margin-top:6px"><button class="btn sm" data-act="addRow">＋ 行</button><span class="small">はかる回数</span><select class="inp" data-trials style="width:auto">${[1,2,3,4,5].map(n=>`<option ${r.trials==n?'selected':''}>${n}</option>`).join('')}</select></div>
+  <h3>グラフ</h3><div class="row small"><select class="inp" data-f="chart" style="width:auto"><option value="line" ${r.chart==='line'?'selected':''}>点のグラフ</option><option value="bar" ${r.chart==='bar'?'selected':''}>棒グラフ</option></select>${r.chart!=='bar'?`<select class="inp" data-f="fit" style="width:auto"><option value="none" ${r.fit==='none'?'selected':''}>点を折れ線で結ぶ</option><option value="origin" ${r.fit==='origin'?'selected':''}>原点を通る直線（比例）</option><option value="linear" ${r.fit==='linear'?'selected':''}>近似直線</option></select>`:''}${f?`<span class="badge">y = ${fmt(f.a,3)}x${f.b?(f.b>0?' + ':' − ')+fmt(Math.abs(f.b),2):''}　（あてはまり ${fmt(r2(r,f)*100,1)}%）</span>`:''}</div><div class="graph" id="graph" style="margin-top:6px">${graphSVG(r)}</div>
+  <p class="small muted">グラフのかき方：点ははっきり／直線（曲線）は点の真ん中を通るように、点と点を結ぶ折れ線にしない（変化のようすを見たいときを除く）。</p></div></div>
+ <div class="card sec"><h3>グラフ・表から読みとれること（気づいたこと）</h3>${rd.length?`<div class="small" style="background:#f0fdfa;border-radius:10px;padding:8px;margin-bottom:6px">文案（クリックで下に入る）：${rd.map(s=>`<div><a href="#" data-ins="${esc(s)}">${esc(s)}</a></div>`).join('')}</div>`:''}${ta('notice','表やグラフから、事実としてわかること',3)}
+  <h3>考察（型にそって書こう）</h3><div class="two"><div><div class="small b">① 結果からわかること</div>${ta('k1','結果から、〜ということがわかった。',3)}</div><div><div class="small b">② 予想と比べて</div>${ta('k2','予想どおり（予想とちがって）〜だった。',3)}</div></div><div class="small b" style="margin-top:6px">③ その理由・ふだんの生活とのつながり・誤差</div>${ta('k3','その理由は〜と考えられる。〜のときも同じように〜。誤差の原因は〜。',3)}
+  <h3>感想・次に調べたいこと</h3>${ta('kousatsu','',2)}</div>`}
+function render(){$('#tabs').innerHTML='';(S.tab==='edit'&&R()?vEdit:vList)()}
+function upLive(){const r=R();if(!r)return;$('#graph').innerHTML=graphSVG(r);const d=dec(r);r.rows.forEach((row,i)=>{const c=$('#avg'+i);if(c)c.textContent=fmt(avgOf(row),d)})}
+function reportHTML(r){const f=fitOf(r);const box=(t,v,h=18)=>`<div style="margin:2.5mm 0"><div style="font-weight:bold;border-left:3px solid #0d9488;padding-left:2mm">${t}</div><div style="white-space:pre-wrap;min-height:${h}mm;padding:1mm 2mm;font-size:10.5pt">${esc(v||'')}</div></div>`;const d=dec(r);
+ return `<div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #0d9488;padding-bottom:2mm"><h2 style="margin:0">${esc(r.t)}</h2><div style="font-size:10pt">${esc(r.date)}　${esc(r.cls)}　${esc(r.who)}</div></div>
+ ${box('目的',r.purpose,8)}${box('予想',r.hypo,8)}${box('方法',r.method,14)}${r.cond?box('条件',r.cond,6):''}
+ <div style="font-weight:bold;border-left:3px solid #0d9488;padding-left:2mm">結果</div><div style="display:flex;gap:4mm;align-items:flex-start"><table style="border-collapse:collapse;font-size:9.5pt;margin-top:2mm">${`<tr><th style="border:1px solid #666;padding:1mm 2mm">${esc(r.x)}${r.xu?'〔'+esc(r.xu)+'〕':''}</th>${Array.from({length:r.trials},(_,k)=>`<th style="border:1px solid #666;padding:1mm 2mm">${r.trials>1?(k+1)+'回目':esc(r.y)+(r.yu?'〔'+esc(r.yu)+'〕':'')}</th>`).join('')}${r.trials>1?'<th style="border:1px solid #666;padding:1mm 2mm">平均</th>':''}</tr>`}${r.rows.map(row=>`<tr><td style="border:1px solid #666;padding:1mm 2mm;text-align:center">${esc(row.x)}</td>${row.v.map(v=>`<td style="border:1px solid #666;padding:1mm 2mm;text-align:center">${esc(v)}</td>`).join('')}${r.trials>1?`<td style="border:1px solid #666;padding:1mm 2mm;text-align:center;font-weight:bold">${fmt(avgOf(row),d)}</td>`:''}</tr>`).join('')}</table><div style="flex:1">${graphSVG(r).replace('<svg ','<svg style="width:100%;height:auto" ')}${f?`<div style="font-size:9pt;text-align:center">y = ${fmt(f.a,3)}x${f.b?(f.b>0?' + ':' − ')+fmt(Math.abs(f.b),2):''}</div>`:''}</div></div>
+ ${box('読みとれること',r.notice,10)}${box('考察',[r.k1,r.k2,r.k3].filter(Boolean).join('\n'),28)}${r.kousatsu?box('感想・次に調べたいこと',r.kousatsu,8):''}`}
+const ACT={back(){S.tab='list';save();render()},addRow(){const r=R();r.rows.push({x:'',v:Array(r.trials).fill('')});save();render()},
+ print(){printHTML(reportHTML(R()),'A4 portrait','12mm')},
+ exportAll(){download('実験記録.json',JSON.stringify(S.list,null,1),'application/json')},
+ async importAll(){const f=await pickFile('.json');if(!f)return;try{const a=JSON.parse(f.text);if(!Array.isArray(a))throw 0;let n=0;a.forEach(r=>{if(r&&r.id&&r.rows&&!S.list.some(x=>x.id===r.id)){S.list.push(r);n++}});save();render();toast(n+'件読みこみました')}catch(e){toast('読みこめませんでした')}}};
+document.addEventListener('click',async e=>{const t=e.target;let el;
+ if(el=t.closest('[data-new]')){const r=mk(el.dataset.new);S.list.unshift(r);S.cur=r.id;S.tab='edit';save();render();return}
+ if(el=t.closest('[data-open]')){S.cur=el.dataset.open;S.tab='edit';save();render();return}
+ if(el=t.closest('[data-dup]')){const r=clone(S.list.find(x=>x.id===el.dataset.dup));r.id=uid();r.t+='（コピー）';r.rows.forEach(x=>x.v=x.v.map(()=>''));S.list.unshift(r);save();render();return}
+ if(el=t.closest('[data-del]')){const r=S.list.find(x=>x.id===el.dataset.del);if(await confirmBox(`「${r.t}」を消しますか？`,'消す','warn')){S.list=S.list.filter(x=>x!==r);save();render()}return}
+ if(el=t.closest('[data-rdel]')){R().rows.splice(+el.dataset.rdel,1);save();render();return}
+ if(el=t.closest('[data-ins]')){e.preventDefault();const r=R();r.notice=(r.notice?r.notice+'\n':'')+el.dataset.ins;save();render();return}
+ if(el=t.closest('[data-act]'))ACT[el.dataset.act]?.()});
+document.addEventListener('input',e=>{const t=e.target;const r=R();if(!r)return;
+ if(t.dataset.f&&t.tagName!=='SELECT'){r[t.dataset.f]=t.value;save();if(['x','xu','y','yu'].includes(t.dataset.f))upLive();return}
+ if(t.dataset.rx!=null){r.rows[+t.dataset.rx].x=t.value;save();upLive();return}
+ if(t.dataset.rv!=null){r.rows[+t.dataset.rv].v[+t.dataset.k]=t.value;save();upLive();return}});
+document.addEventListener('change',e=>{const t=e.target;const r=R();if(!r)return;if(t.tagName==='SELECT'&&t.dataset.f){r[t.dataset.f]=t.value;save();render();return}if(t.matches('[data-trials]')){const n=+t.value;r.trials=n;r.rows.forEach(x=>{x.v=x.v.slice(0,n);while(x.v.length<n)x.v.push('')});save();render();return}});
+document.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&(t.dataset.rv!=null||t.dataset.rx!=null)){e.preventDefault();const ins=[...$$('.tbl input')];const i=ins.indexOf(t);const cols=R().trials+1;const nx=ins[i+cols];if(nx){nx.focus();nx.select()}}});
+render();registerSW();
+
+/* バックアップ（このアプリのデータだけを書き出し・読みこみ） */
+(function(){const ft=document.querySelector('footer');if(!ft||ft.querySelector('.bk-btn'))return;
+const seg=location.pathname.split('/').filter(s=>s&&!/\.html?$/.test(s));const slug=decodeURIComponent(seg[seg.length-1]||'app');
+const mine=k=>k===slug||k.startsWith(slug+'.')||k.startsWith(slug+'-')||k.startsWith(slug+'_');
+const b=document.createElement('button');b.className='btn sm ghost bk-btn';b.textContent='💾 バックアップ';b.style.marginLeft='6px';ft.appendChild(b);
+b.onclick=async()=>{const keys=Object.keys(localStorage).filter(mine);const r=await dialogOpen('バックアップ',`<p>この端末に保存されている「${esc(document.title.split('｜')[0])}」のデータを、ファイルに書き出したり、書き出したファイルからもどしたりできます。</p><p class="small muted">いま保存されているデータ：${keys.length}件。写真など一部のアプリの画像は入りません。</p>`,[['とじる','ghost',0],['ファイルからもどす','',2],['書き出す','main',1]]);
+ if(r.v===1){const data={};keys.forEach(k=>data[k]=localStorage.getItem(k));const d=new Date();download(`${slug}_バックアップ_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`,JSON.stringify({app:slug,at:d.toISOString(),data}))}
+ if(r.v===2){const f=await pickFile('.json,application/json');if(!f)return;let o;try{o=JSON.parse(f.text)}catch(e){toast('読みこめないファイルです');return}if(!o||!o.data||(o.app&&o.app!==slug)){toast('このアプリのバックアップではありません');return}if(!await confirmBox('いまのデータをバックアップの内容に置きかえます。よろしいですか？','もどす'))return;Object.keys(localStorage).filter(mine).forEach(k=>localStorage.removeItem(k));Object.entries(o.data).forEach(([k,v])=>{if(mine(k))localStorage.setItem(k,v)});location.reload()}}})();
+</script>
+<script>/*ZM ぞえもんのマーク*/(function(){if(document.querySelector('.zm-badge,.zm-foot'))return;const I='data:image/webp;base64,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';const st=document.createElement('style');st.textContent='.zm-badge{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 2px;border:1px solid #e7e5e4;border-radius:999px;background:#fff;color:#57534e;font-size:12px;font-weight:700;white-space:nowrap;line-height:1}.zm-badge img{width:28px;height:28px;border-radius:50%;border:1px solid #d6d3d1;display:block}.zm-foot{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#78716c}.zm-foot img{width:22px;height:22px;border-radius:50%;border:1px solid #d6d3d1;display:block}@media print{.zm-badge,.zm-foot{display:none!important}}';document.head.appendChild(st);const h=document.querySelector('header.top');if(h){const b=document.createElement('span');b.className='zm-badge';b.title='ぞえもんの先生アプリ';b.innerHTML='<img src="'+I+'" alt="ぞえもん">ぞえもん';h.appendChild(b)}const f=document.querySelector('footer');if(f){const d=document.createElement('div');d.className='zm-foot';d.innerHTML='<img src="'+I+'" alt=""><span>ぞえもんの先生アプリ　© 2026 zoemon-lab</span>';f.appendChild(d)}})();/*/ZM*/</script>
+</body>
+</html>
