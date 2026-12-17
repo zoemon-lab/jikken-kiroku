@@ -1,0 +1,27 @@
+{
+  "name": "ジッケンキロク｜理科の実験レポート",
+  "short_name": "ジッケンキロク",
+  "description": "実験ごとに目的・予想・方法・結果・考察を記録。結果の表は変える量（横軸）とはかる量（縦軸）を決めて、何回分も入力すると平均を自動計算。グラフは点＋折れ線／原点を通る直線／近似直線（式と比例定数）／棒グラフから選べ、目もりは自動で読みやすい値",
+  "id": "/jikken-kiroku/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f6f8",
+  "theme_color": "#0d9488",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
